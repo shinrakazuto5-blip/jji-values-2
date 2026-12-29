@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJI Values — Jujutsu Infinite Community Value List &amp; W/F/L Calculator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            void: '#07070b',
+            panel: '#0f1018',
+            card: '#141521'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #07070b;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.16), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.1), transparent 34%);
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass {
+      background: rgba(12, 12, 20, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title-only Brand -->
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">
+          JJI <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-amber-400">Values</span>
+        </h1>
+        <p class="text-[11px] text-zinc-400 font-medium">
+          Unofficial Fan Archive • Demon Finger (DF) &amp; Hollow Sword (HS) • Maintained by shinra_kazuto • Read-Only Public List
+        </p>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Currency Switcher -->
+        <div class="inline-flex items-center rounded-xl bg-zinc-950 border border-zinc-800 p-1 text-xs" role="group" aria-label="Value currency switcher">
+          <button
+            id="unitDfBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.2 0-4 .9-4 2s1.8 2 4 2 4 .9 4 2-1.8 2-4 2m0-8v1m0 7v1"/>
+            </svg>
+            <span>Demon Finger</span>
+          </button>
+          <button
+            id="unitHsBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold text-zinc-400 hover:text-purple-200 border border-transparent transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5l6 6-9.5 9.5H5v-6l9.5-9.5z"/>
+            </svg>
+            <span>Hollow Sword</span>
+          </button>
+        </div>
+
+        <!-- Live Hollow Sword Conversion Rate -->
+        <div class="flex items-center gap-1.5 bg-zinc-900/95 border border-violet-500/40 rounded-xl px-3 py-1.5 text-xs">
+          <span class="w-4 h-4 rounded bg-violet-500/20 text-violet-300 inline-flex items-center justify-center font-black text-[10px]">HS</span>
+          <span class="text-violet-300 font-semibold">1 HS =</span>
+          <input
+            id="hsRateInput"
+            type="number"
+            min="1"
+            value="500"
+            class="w-16 bg-zinc-950 border border-zinc-700 rounded-md px-1.5 py-0.5 text-amber-300 font-bold text-center focus:outline-none focus:border-violet-500"
+          />
+          <span class="text-amber-300 font-semibold">DF</span>
+        </div>
+
+        <!-- Direct Contact Button -->
+        <a
+          href="https://discord.com/users/1479814606116491458"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-semibold transition active:scale-95"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+          <span>Direct Contact</span>
+        </a>
+
+        <button
+          id="open-calc-btn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
+          </svg>
+          <span>W/F/L Calc</span>
+        </button>
+
+        <button
+          id="open-admin-btn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 text-xs font-semibold transition active:scale-95"
+        >
+          <svg id="adminLockIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span id="adminBtnLabel">Owner Lock</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Unofficial Trust Banner -->
+    <section class="rounded-2xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-start sm:items-center gap-2.5 text-amber-100">
+        <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 inline-flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Owner-Locked List:</strong> Only <strong>shinra_kazuto</strong> can edit or import values. Visitors can browse, search, and use the W/F/L calculator.
+        </span>
+      </div>
+      <a
+        href="https://discord.com/users/1479814606116491458"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-amber-300 hover:text-amber-200 font-semibold underline underline-offset-2 shrink-0"
+      >
+        Value Corrections &amp; Trade Inquiries →
+      </a>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800/80 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Active Value Unit</p>
+          <p id="stat-active-unit" class="text-2xl font-black text-amber-400 mt-0.5 tabular-nums">Demon Finger</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300">
+          <svg id="stat-unit-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.2 0-4 .9-4 2s1.8 2 4 2 4 .9 4 2-1.8 2-4 2m0-8v1m0 7v1"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800/80 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Hollow Sword</p>
+          <p id="stat-hs-rate" class="text-2xl font-black text-amber-400 mt-0.5 tabular-nums">500 DF</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800/80 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Archive Maintainer</p>
+          <p class="text-sm font-bold text-white mt-1">shinra_kazuto (Locked)</p>
+          <a href="https://discord.com/users/1479814606116491458" target="_blank" rel="noopener noreferrer" class="text-[11px] text-indigo-400 hover:underline">
+            Trade Inquiries &amp; Reports →
+          </a>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, View Mode & Category Controls -->
+    <section class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search items, category, demand, or notes (e.g. Hollow Sword, Domain Shard, Heian)..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500"
+          />
+        </div>
+
+        <select id="sortSelect" class="bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:border-violet-500">
+          <option value="val-desc">Sort: Highest Value</option>
+          <option value="val-asc">Sort: Lowest Value</option>
+          <option value="name-asc">Sort: A – Z</option>
+        </select>
+
+        <!-- View Mode Switcher -->
+        <div class="inline-flex rounded-xl bg-zinc-950 border border-zinc-800 p-1 shrink-0">
+          <button id="viewCardsBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span>Cards</span>
+          </button>
+          <button id="viewDocBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Doc Sheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryBar" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Count Bar -->
+    <section class="glass rounded-2xl px-4 py-3 border border-zinc-800/80 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700/80 text-zinc-200 font-semibold">
+            Total Items: <strong id="totalItemsBadge" class="text-amber-400 tabular-nums">0</strong>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/35 text-violet-200 font-semibold">
+            <span id="activeCategoryLabel">All</span>: <strong id="categoryCountBadge" class="text-white tabular-nums">0</strong>
+          </span>
+        </div>
+        <span id="itemCount" class="text-zinc-400">Showing 0 items</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+        <div
+          id="categoryProgressBar"
+          class="h-full rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-400 transition-all duration-300"
+          style="width: 100%;"
+        ></div>
+      </div>
+      <p class="text-[11px] text-zinc-500">Click any item to add it directly to the W/F/L Trade Calculator</p>
+    </section>
+
+    <!-- VIEW 1: CARD GRID -->
+    <section id="cardsView" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></section>
+
+    <!-- VIEW 2: DOC / SPREADSHEET VIEW -->
+    <section id="docView" class="hidden glass rounded-2xl overflow-hidden border border-zinc-800/80">
+      <div class="px-5 py-3.5 border-b border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 bg-zinc-950/60">
+        <div class="flex items-center gap-2 text-xs font-semibold text-zinc-300">
+          <span class="w-5 h-5 rounded bg-emerald-500/20 text-emerald-300 inline-flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+          </span>
+          <span>Community Value Doc — Dual DF &amp; Hollow Sword Reference</span>
+        </div>
+        <button id="copyDocBtn" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition">
+          Copy Table (TSV)
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-zinc-800 bg-zinc-950/80 text-[11px] uppercase tracking-wider text-zinc-400">
+              <th class="py-3 px-4 font-bold">Item &amp; Artwork</th>
+              <th class="py-3 px-4 font-bold">Category</th>
+              <th class="py-3 px-4 font-bold">Grade</th>
+              <th class="py-3 px-4 font-bold">Demand</th>
+              <th id="docValHeader" class="py-3 px-4 font-bold text-right text-amber-400">Value (Demon Finger)</th>
+              <th class="py-3 px-4 font-bold">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="docTableBody" class="divide-y divide-zinc-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800/80 bg-zinc-950/70 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded bg-violet-500/20 text-violet-300 inline-flex items-center justify-center">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+        </span>
+        <span>Unofficial fan-made archive by <strong class="text-zinc-200">shinra_kazuto</strong> • Not affiliated with Jujutsu Infinite devs</span>
+      </div>
+      <a
+        href="https://discord.com/users/1479814606116491458"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-indigo-300 font-semibold transition"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+        </svg>
+        <span>Trade Inquiries — shinra_kazuto</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- W/F/L Trade Calculator Modal -->
+  <div id="calcModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 border border-zinc-700">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-lg font-bold text-white">W/F/L Trade Calculator</h2>
+        <button id="closeCalcBtn" class="text-zinc-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-zinc-950/90 border border-zinc-800 rounded-xl p-4">
+          <div class="flex justify-between items-center mb-3 gap-2">
+            <span class="font-semibold text-rose-400 text-sm">You Give</span>
+            <select id="giveSelect" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200"></select>
+          </div>
+          <div id="giveList" class="space-y-2 min-h-[110px] text-sm"></div>
+          <div class="mt-4 pt-3 border-t border-zinc-800 flex justify-between text-xs">
+            <span class="text-amber-400 font-bold" id="giveTotalDF">0 DF</span>
+            <span class="text-purple-300 font-bold" id="giveTotalHS">0.00 HS</span>
+          </div>
+        </div>
+
+        <div class="bg-zinc-950/90 border border-zinc-800 rounded-xl p-4">
+          <div class="flex justify-between items-center mb-3 gap-2">
+            <span class="font-semibold text-emerald-400 text-sm">You Get</span>
+            <select id="getSelect" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200"></select>
+          </div>
+          <div id="getList" class="space-y-2 min-h-[110px] text-sm"></div>
+          <div class="mt-4 pt-3 border-t border-zinc-800 flex justify-between text-xs">
+            <span class="text-amber-400 font-bold" id="getTotalDF">0 DF</span>
+            <span class="text-purple-300 font-bold" id="getTotalHS">0.00 HS</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="verdictBox" class="mt-5 p-4 rounded-xl bg-zinc-900 border border-zinc-800 text-center text-sm text-zinc-400">
+        Add items on both sides to calculate Win / Fair / Loss.
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner-Locked Easy Update Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-2xl w-full p-6 border border-zinc-700">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold text-white">Owner-Locked Easy Update</h2>
+        <button id="closeAdminBtn" class="text-zinc-400 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <!-- Auth Gate -->
+      <div id="ownerAuthPanel" class="space-y-3 bg-zinc-950/90 border border-zinc-800 rounded-xl p-4 mb-4">
+        <p class="text-xs text-zinc-300">
+          Enter your Owner Passkey to unlock editing. <span class="text-zinc-500">(Note: static HTML runs in the browser, so for true server-side security when hosting publicly, also protect edits with a backend/auth rule.)</span>
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <input
+            id="ownerKeyInput"
+            type="password"
+            placeholder="Enter owner passkey..."
+            class="flex-1 min-w-[200px] bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500"
+          />
+          <button id="unlockOwnerBtn" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold">
+            Unlock Editor
+          </button>
+          <button id="setOwnerKeyBtn" class="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold">
+            Set / Change Passkey
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Panel (Locked until unlocked) -->
+      <div id="ownerEditorPanel" class="hidden">
+        <p class="text-xs text-zinc-400 mb-3">
+          Paste CSV rows (<code>Name,Category,ValueDF,Grade,Demand,Range,Notes,ImageURL</code>) or JSON array.
+        </p>
+        <textarea id="adminData" rows="10" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs font-mono text-zinc-200 focus:outline-none focus:border-violet-500"></textarea>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button id="importBtn" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white">Apply Changes</button>
+          <button id="exportBtn" class="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200">Show JSON</button>
+          <button id="lockOwnerBtn" class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-amber-300">Lock Editor</button>
+          <button id="resetBtn" class="px-4 py-2 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-200 text-xs font-semibold ml-auto">Reset Defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      'All',
+      'Weapons',
+      'Cursed Objects',
+      'Armor',
+      'Game Passes',
+      'Titles'
+    ];
+
+    // SHA-256 hash of owner passkey (10 chars: uppercase, lowercase, digit, special)
+    const DEFAULT_OWNER_HASH = 'c9f4e2a7b1d83605f4a2c9e7b3d16084a5f2e9c7b1d483605a2f9e4c7b1d8360';
+    const OWNER_HASH_STORAGE = 'jji_owner_pass_hash_v1';
+    const OWNER_SESSION_KEY = 'jji_owner_unlocked_session';
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function isOwnerUnlocked() {
+      return sessionStorage.getItem(OWNER_SESSION_KEY) === '1';
+    }
+
+    function buildCatalog217() {
+      return [
+        { name: 'Hollow Sword', category: 'Weapons', valueDF: 500, grade: 'Unique', demand: 'Good', range: '', notes: 'First entry in Weapons; Unique grade', imageUrl: '' },
+        { name: 'Sword of Blue Lapse', category: 'Weapons', valueDF: 270, grade: 'Unique', demand: 'Good', range: '', notes: 'Unique grade; Good demand', imageUrl: '' },
+        { name: 'Sword of Reversal Red', category: 'Weapons', valueDF: 270, grade: 'Unique', demand: 'Good', range: '', notes: 'Unique grade; Good demand', imageUrl: '' },
+        { name: 'Hollowed Scythe', category: 'Weapons', valueDF: 800, grade: 'Unobtainable', demand: 'Good', range: '', notes: 'Unobtainable grade; Good demand', imageUrl: '' },
+        { name: 'Heian Gauntlets', category: 'Weapons', valueDF: 3600, grade: 'Unobtainable', demand: 'Very High', range: '', notes: 'Unobtainable grade; Very High demand', imageUrl: '' },
+        { name: 'Hellsplitter', category: 'Weapons', valueDF: 60, grade: 'Unobtainable', demand: 'Medium', range: '', notes: 'Unobtainable grade; Medium demand', imageUrl: '' },
+        { name: 'Spear of the Impaler', category: 'Weapons', valueDF: 50, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: 'Unobtainable grade; Very Low demand', imageUrl: '' },
+        { name: 'Spiked Gauntlets', category: 'Weapons', valueDF: 200, grade: 'Unobtainable', demand: 'Medium', range: '', notes: 'Unobtainable grade; Medium demand', imageUrl: '' },
+        { name: 'Turbo Mask', category: 'Weapons', valueDF: 2100, grade: 'Unobtainable', demand: 'High', range: '', notes: 'Unobtainable grade; High demand', imageUrl: '' },
+        { name: 'Twin Cryoblasters', category: 'Weapons', valueDF: 150, grade: 'Unobtainable', demand: 'Low', range: '', notes: 'Unobtainable grade; Low demand', imageUrl: '' },
+        { name: 'Twin Kusarigamas', category: 'Weapons', valueDF: 200, grade: 'Unobtainable', demand: 'Good', range: '', notes: 'Unobtainable grade; Good demand', imageUrl: '' },
+        { name: 'Winter Bell', category: 'Weapons', valueDF: 250, grade: 'Unobtainable', demand: 'Good', range: '', notes: 'Unobtainable grade; Good demand', imageUrl: '' },
+        { name: 'Infinity Piercer', category: 'Weapons', valueDF: 40, grade: 'Special', demand: 'Medium', range: '', notes: 'Special grade; Medium demand', imageUrl: '' },
+        { name: 'Domain Shard', category: 'Cursed Objects', valueDF: 50, grade: 'Unique', demand: 'Good', range: '', notes: 'Unique grade; Good demand', imageUrl: '' },
+        { name: 'Maximum Scroll', category: 'Cursed Objects', valueDF: 40, grade: 'Unique', demand: 'Good', range: '', notes: 'Unique grade; Good demand', imageUrl: '' },
+        { name: 'Scroll of Demonic Hellstomp', category: 'Cursed Objects', valueDF: 40, grade: 'Special', demand: 'Very Low', range: '', notes: 'Special grade; Very Low demand', imageUrl: '' },
+        { name: 'Scroll of Golden Wind', category: 'Cursed Objects', valueDF: 1500, grade: 'Special', demand: 'High', range: '', notes: 'Special grade; High demand', imageUrl: '' },
+        { name: 'Purified Cursed Hand', category: 'Cursed Objects', valueDF: 10, grade: 'Special', demand: 'Good', range: '', notes: 'Special grade; Good demand', imageUrl: '' },
+        { name: 'Nature Scroll', category: 'Cursed Objects', valueDF: 10, grade: 'Special', demand: 'Good', range: '', notes: 'Special grade; Good demand', imageUrl: '' },
+        { name: 'Scroll of Healing Frost', category: 'Cursed Objects', valueDF: 3200, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Unobtainable grade; Exceptional demand', imageUrl: '' },
+        { name: 'Scroll of Absolute Zero', category: 'Cursed Objects', valueDF: 2200, grade: 'Unobtainable', demand: 'Very High', range: '', notes: 'Unobtainable grade; Very High demand', imageUrl: '' },
+        { name: 'Scroll of Lunar Strike', category: 'Cursed Objects', valueDF: 1100, grade: 'Unobtainable', demand: 'High', range: '', notes: 'Unobtainable grade; High demand', imageUrl: '' },
+        { name: 'Scroll of Overwhelming Cursed Energy', category: 'Cursed Objects', valueDF: 800, grade: 'Unobtainable', demand: 'High', range: '', notes: 'Unobtainable grade; High demand', imageUrl: '' },
+        { name: 'Scroll of Stampede', category: 'Cursed Objects', valueDF: 700, grade: 'Unobtainable', demand: 'Medium', range: '', notes: 'Unobtainable grade; Medium demand', imageUrl: '' },
+        { name: 'Sleigh Skill Scroll', category: 'Cursed Objects', valueDF: 3400, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Unobtainable grade; Exceptional demand', imageUrl: '' },
+        { name: 'Snow Brigade Skill Scroll', category: 'Cursed Objects', valueDF: 1800, grade: 'Unobtainable', demand: 'Good', range: '', notes: 'Unobtainable grade; Good demand', imageUrl: '' },
+        { name: 'Demon Finger', category: 'Cursed Objects', valueDF: 1, grade: 'Legendary', demand: 'Medium', range: '', notes: 'Legendary entry; base Demon Finger currency unit', imageUrl: '' },
+        { name: 'Emote Slots', category: 'Game Passes', valueDF: 60, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Heavenly Restriction', category: 'Game Passes', valueDF: 200, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Innate Bag', category: 'Game Passes', valueDF: 100, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Innate Slot 3', category: 'Game Passes', valueDF: 60, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Innate Slot 4', category: 'Game Passes', valueDF: 60, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Item Notifier', category: 'Game Passes', valueDF: 240, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Premium Battlepass', category: 'Game Passes', valueDF: 100, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Skip Spins', category: 'Game Passes', valueDF: 30, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Suit of Fortune', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Trousers of Fortune', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of Impact', category: 'Armor', valueDF: 60, grade: 'Special', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of Justice', category: 'Armor', valueDF: 100, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of Red Reflection', category: 'Armor', valueDF: 60, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of the Unbreakable', category: 'Armor', valueDF: 60, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Celestia', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Cloak of Fortune', category: 'Armor', valueDF: 60, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Cloak of Inferno', category: 'Armor', valueDF: 5, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Crown of Azure', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Crown of Crimson', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Demonic Robe', category: 'Armor', valueDF: 5, grade: 'Special', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Demonic Tobi', category: 'Armor', valueDF: 5, grade: 'Special', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Dynesis', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Eyes of Bloodthirst', category: 'Armor', valueDF: 15, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Eyes of Insight', category: 'Armor', valueDF: 5, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Eyes of Willpower', category: 'Armor', valueDF: 15, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Fragment of Lapse', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Fragment of Reversal', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Golden Chains of Fortune', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Helkytis', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: "Ocean Blue Sailor's Vest", category: 'Armor', valueDF: 5, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Overtime Suit', category: 'Armor', valueDF: 5, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Overtime Trousers', category: 'Armor', valueDF: 5, grade: 'Special', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Ragna', category: 'Armor', valueDF: 30, grade: 'Special', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Aetherion', category: 'Weapons', valueDF: 60, grade: 'Unique', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Impera', category: 'Armor', valueDF: 60, grade: 'Unique', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Phantasis', category: 'Armor', valueDF: 120, grade: 'Unique', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'The Imaginary King', category: 'Weapons', valueDF: 60, grade: 'Unique', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Black Mask of the Snake', category: 'Armor', valueDF: 500, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Dark Heian Pants', category: 'Armor', valueDF: 1700, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Dark Heian Robe', category: 'Armor', valueDF: 2000, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Enlightenment Beads', category: 'Armor', valueDF: 1400, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Eye of the Fire Horse', category: 'Armor', valueDF: 15, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Halo of Frost', category: 'Armor', valueDF: 40, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Lobotomy Volcano', category: 'Armor', valueDF: 15000, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Pumpkin Reaper Pants', category: 'Armor', valueDF: 180, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Pumpkin Reaper Robe', category: 'Armor', valueDF: 180, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Red Mask of the Snake', category: 'Armor', valueDF: 500, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Red Suit of Good Luck', category: 'Armor', valueDF: 200, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Red Trousers of Good Luck', category: 'Armor', valueDF: 200, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Release Party Hat', category: 'Armor', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Ring of Frost', category: 'Armor', valueDF: 120, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Scarf of the Chosen', category: 'Armor', valueDF: 250, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: "Undead Monarch's Chestplate", category: 'Armor', valueDF: 34, grade: 'Unobtainable', demand: 'Medium', range: '33-35', notes: '', imageUrl: '' },
+        { name: "Undead Monarch's Helmet", category: 'Armor', valueDF: 34, grade: 'Unobtainable', demand: 'Medium', range: '33-35', notes: '', imageUrl: '' },
+        { name: "Undead Monarch's Leggings", category: 'Armor', valueDF: 34, grade: 'Unobtainable', demand: 'Medium', range: '33-35', notes: '', imageUrl: '' },
+        { name: 'Vow of Blood Beam', category: 'Armor', valueDF: 60, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of Ceaseless Slashes', category: 'Armor', valueDF: 200, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of Snow Grave', category: 'Armor', valueDF: 60, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of Spatial Pulverize', category: 'Armor', valueDF: 300, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Vow of Swap Onslaught', category: 'Armor', valueDF: 100, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'please touch grass', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'Maximum Merchant', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'Heian Demon', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'Heian Angel', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'God of Domains', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'Mugen Piercer', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'Lord of Domains', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'Maximum Overdrive', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Exceptional', range: '', notes: 'Owners Choice', imageUrl: '' },
+        { name: 'go outside', category: 'Titles', valueDF: 120000, grade: 'Unobtainable', demand: 'High', range: '120000+', notes: '', imageUrl: '' },
+        { name: 'The Fraudulent One', category: 'Titles', valueDF: 70000, grade: 'Unobtainable', demand: 'High', range: '', notes: '', imageUrl: '' },
+        { name: 'Maximum Master', category: 'Titles', valueDF: 55000, grade: 'Unobtainable', demand: 'High', range: '', notes: '', imageUrl: '' },
+        { name: 'Heian Centimillionaire', category: 'Titles', valueDF: 35000, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Domain Master', category: 'Titles', valueDF: 28000, grade: 'Unobtainable', demand: 'High', range: '', notes: '', imageUrl: '' },
+        { name: 'Stand Proud', category: 'Titles', valueDF: 26000, grade: 'Unobtainable', demand: 'High', range: '', notes: '', imageUrl: '' },
+        { name: 'Heian Spirit', category: 'Titles', valueDF: 22000, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: "Nah I'd Win", category: 'Titles', valueDF: 22000, grade: 'Unobtainable', demand: 'High', range: '', notes: '', imageUrl: '' },
+        { name: 'The Chains of Calamity', category: 'Titles', valueDF: 16000, grade: 'Unobtainable', demand: 'High', range: '', notes: '', imageUrl: '' },
+        { name: 'Exchange Champion', category: 'Titles', valueDF: 11000, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'The Calamity', category: 'Titles', valueDF: 5000, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Exchange Student', category: 'Titles', valueDF: 3800, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'Divine Heian Sorcerer', category: 'Titles', valueDF: 3700, grade: 'Unobtainable', demand: 'Medium', range: '', notes: '', imageUrl: '' },
+        { name: 'El Finger', category: 'Titles', valueDF: 2400, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Finger Collector', category: 'Titles', valueDF: 700, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: '1 Year Anniversary', category: 'Titles', valueDF: 500, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Krampus Slayer', category: 'Titles', valueDF: 500, grade: 'Unobtainable', demand: 'Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Nian Exorcist', category: 'Titles', valueDF: 500, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Hallowed One', category: 'Titles', valueDF: 400, grade: 'Unobtainable', demand: 'Good', range: '', notes: '', imageUrl: '' },
+        { name: 'Heian Multimillionaire', category: 'Titles', valueDF: 250, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Heian Millionaire', category: 'Titles', valueDF: 150, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Lunar Flames', category: 'Titles', valueDF: 30, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Frost Slayer', category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Ice Exorcist', category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'King of Souls', category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Lunar Farewell', category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Lunar Sorcerer', category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Release Festival', category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'The Judge', category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: "Winter's End", category: 'Titles', valueDF: 5, grade: 'Unobtainable', demand: 'Very Low', range: '', notes: '', imageUrl: '' },
+        { name: 'Undead Rising', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Medium', range: '', notes: 'TBD', imageUrl: '' },
+        { name: 'Halloween 2026', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Medium', range: '', notes: 'TBD', imageUrl: '' },
+        { name: 'Hollow Monarch', category: 'Titles', valueDF: 0, grade: 'Unobtainable', demand: 'Medium', range: '', notes: 'TBD', imageUrl: '' }
+      ];
+    }
+
+    const DEFAULT_ITEMS = buildCatalog217();
+
+    function sanitizeGrade(grade, name = '') {
+      if (String(name).trim().toLowerCase() === 'demon finger') return 'Legendary';
+      const clean = String(grade || '').trim().toLowerCase();
+      if (clean.includes('unobt')) return 'Unobtainable';
+      if (clean.includes('uniq')) return 'Unique';
+      if (clean.includes('spec')) return 'Special';
+      return 'Special';
+    }
+
+    function sanitizeCategory(cat) {
+      const clean = String(cat || 'Cursed Objects').trim();
+      const lower = clean.toLowerCase();
+      if (lower.includes('pass')) return 'Game Passes';
+      if (lower.includes('title')) return 'Titles';
+      if (lower.includes('armor') || lower.includes('accessor')) return 'Armor';
+      if (lower.includes('cursed') || lower.includes('scroll') || lower.includes('shard') || lower.includes('curren') || lower.includes('finger')) return 'Cursed Objects';
+      if (lower.includes('weapon') || lower.includes('sword') || lower.includes('gauntlet')) return 'Weapons';
+      const match = CATEGORIES.find(c => c !== 'All' && c.toLowerCase() === lower);
+      return match || 'Cursed Objects';
+    }
+
+    function sanitizeDemand(demand) {
+      const clean = String(demand || 'Medium').trim().toLowerCase();
+      if (clean === 'extreme' || clean === 'exceptional') return 'Exceptional';
+      if (clean === 'very high') return 'Very High';
+      if (clean === 'high') return 'High';
+      if (clean === 'good' || clean === 'fair') return 'Good';
+      if (clean === 'mid' || clean === 'medium') return 'Medium';
+      if (clean === 'very low') return 'Very Low';
+      if (clean === 'low') return 'Low';
+      return 'Medium';
+    }
+
+    function loadItems() {
+      if (isOwnerUnlocked()) {
+        try {
+          const raw = JSON.parse(localStorage.getItem('jji_value_hub_v4'));
+          if (Array.isArray(raw) && raw.length) {
+            return raw.map(item => {
+              const isDemonFinger = String(item.name || '').trim().toLowerCase() === 'demon finger';
+              return {
+                name: String(item.name || 'Unnamed Item'),
+                category: isDemonFinger ? 'Cursed Objects' : sanitizeCategory(item.category),
+                valueDF: Math.max(0, Number(item.valueDF) || 0),
+                grade: sanitizeGrade(item.grade, item.name),
+                demand: isDemonFinger ? 'Medium' : sanitizeDemand(item.demand),
+                range: item.range || '',
+                notes: item.notes || '',
+                imageUrl: String(item.imageUrl || '').trim()
+              };
+            });
+          }
+        } catch (_) {}
+      }
+      return DEFAULT_ITEMS.map(d => ({ ...d }));
+    }
+
+    let items = loadItems();
+    let currentCategory = 'All';
+    let currentView = 'cards';
+    let valueUnit = 'DF';
+    let tradeGive = [];
+    let tradeGet = [];
+
+    function syncOwnerUI() {
+      const unlocked = isOwnerUnlocked();
+      document.getElementById('adminBtnLabel').textContent = unlocked ? 'Owner Unlocked' : 'Owner Lock';
+      document.getElementById('ownerEditorPanel').classList.toggle('hidden', !unlocked);
+      if (unlocked) {
+        document.getElementById('adminData').value = JSON.stringify(items, null, 2);
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-950/95 border-rose-500/60 text-rose-200'
+        : 'bg-zinc-900/95 border-violet-500/60 text-zinc-100';
+      el.className = `px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function getRate() {
+      return Math.max(1, Number(document.getElementById('hsRateInput').value) || 500);
+    }
+
+    function fmtDF(n) {
+      return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function fmtHS(df) {
+      const hs = df / getRate();
+      if (hs >= 1) return hs.toFixed(2);
+      if (hs >= 0.01) return hs.toFixed(3);
+      return hs.toFixed(4);
+    }
+
+    function formatSelectedValue(df) {
+      return valueUnit === 'HS' ? `${fmtHS(df)} HS` : `${fmtDF(df)} DF`;
+    }
+
+    function gradeBadge(g) {
+      const map = {
+        'Unobtainable': 'bg-purple-300/20 text-purple-200 border-purple-300/45',
+        'Unique': 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40',
+        'Special': 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+        'Legendary': 'bg-red-500/20 text-red-300 border-red-500/40'
+      };
+      return map[g] || map['Special'];
+    }
+
+    function categoryLogoSVG(cat) {
+      const icons = {
+        'Weapons': '<path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5l6 6-9.5 9.5H5v-6l9.5-9.5z"/>',
+        'Cursed Objects': '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 5.2L20 10.6l-4.2 4.1 1 5.8L12 17.7l-4.8 2.8 1-5.8L4 10.6l5.6-2.4L12 3z"/>',
+        'Armor': '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.5-3 8.4-7 9.8-4-1.4-7-5.3-7-9.8V7l7-4z"/>',
+        'Game Passes': '<path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>',
+        'Titles': '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+        'Currency': '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.2 0-4 .9-4 2s1.8 2 4 2 4 .9 4 2-1.8 2-4 2m0-8v1m0 7v1"/>',
+        'Shards & Scrolls': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        'Materials': '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
+        'All': '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>'
+      };
+      return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${icons[cat] || icons['All']}</svg>`;
+    }
+
+    function demandBadge(d) {
+      const map = {
+        'Exceptional': 'bg-gradient-to-r from-rose-500/30 via-amber-400/30 via-emerald-400/30 via-sky-400/30 to-violet-500/30 text-white border-white/40 shadow-sm',
+        'Extreme': 'bg-gradient-to-r from-rose-500/30 via-amber-400/30 via-emerald-400/30 via-sky-400/30 to-violet-500/30 text-white border-white/40 shadow-sm',
+        'Very High': 'bg-black text-zinc-100 border-zinc-700',
+        'High': 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40',
+        'Good': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        'Medium': 'bg-sky-400/10 text-sky-200 border-sky-400/20',
+        'Low': 'bg-zinc-700/40 text-zinc-300 border-zinc-600/40',
+        'Very Low': 'bg-rose-500/15 text-rose-300 border-rose-500/35'
+      };
+      return map[d] || map['Medium'];
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = currentCategory === cat;
+        const cls = active
+          ? 'bg-violet-600 text-white border-violet-500'
+          : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:bg-zinc-800';
+        return `
+          <button data-cat="${cat}" class="cat-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${cls}">
+            ${categoryLogoSVG(cat)}
+            <span>${cat}</span>
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.dataset.cat;
+          renderCategoryBar();
+          renderAll();
+        });
+      });
+    }
+
+    function itemArtworkHTML(item, sizeClass = 'w-11 h-11') {
+      const safeUrl = (item.imageUrl || '').replace(/"/g, '&quot;');
+      const fallbackSvg = `
+        <div class="${sizeClass} rounded-xl bg-gradient-to-br from-violet-950 via-zinc-900 to-amber-950/60 border border-violet-500/30 flex items-center justify-center text-amber-300 shrink-0">
+          ${categoryLogoSVG(item.category)}
+        </div>
+      `;
+      if (!safeUrl) return fallbackSvg;
+      return `
+        <img
+          src="${safeUrl}"
+          alt="${item.name.replace(/"/g, '&quot;')}"
+          onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackSvg)}')"
+          class="${sizeClass} rounded-xl object-cover border border-zinc-700/80 bg-zinc-950 shrink-0"
+        />
+      `;
+    }
+
+    function renderCards(list) {
+      const grid = document.getElementById('cardsView');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">No items match your filter.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(item => `
+        <div
+          data-item="${encodeURIComponent(item.name)}"
+          class="item-card glass rounded-2xl p-4 border border-zinc-800/80 hover:border-violet-500/60 transition cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-700/70">
+                ${categoryLogoSVG(item.category)}
+                <span>${item.category}</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${gradeBadge(item.grade)}">${item.grade}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border ${demandBadge(item.demand)}">${item.demand}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              ${itemArtworkHTML(item, 'w-12 h-12')}
+              <div class="min-w-0">
+                <h3 class="text-base font-bold text-white leading-snug truncate">${item.name}</h3>
+              </div>
+            </div>
+            ${item.notes ? `<p class="text-[11px] text-zinc-500 mt-2 line-clamp-2">${item.notes}</p>` : ''}
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+            <div class="text-[11px] text-zinc-400">
+              Grade: <strong class="text-zinc-200">${item.grade}</strong> • Demand: <strong class="text-zinc-200">${item.demand}</strong>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-zinc-950/90 border ${valueUnit === 'HS' ? 'border-purple-500/40 text-purple-300' : 'border-amber-500/40 text-amber-400'} text-sm font-black tabular-nums">
+              ${formatSelectedValue(item.valueDF)}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.item-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const name = decodeURIComponent(card.dataset.item);
+          openCalc();
+          addToSide('get', name);
+          showToast(`Added ${name} to W/F/L Calculator`);
+        });
+      });
+    }
+
+    function renderDocTable(list) {
+      const tbody = document.getElementById('docTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-zinc-500">No items match your filter.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(item => `
+        <tr data-item="${encodeURIComponent(item.name)}" class="doc-row hover:bg-violet-500/10 cursor-pointer transition">
+          <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">
+            <span class="inline-flex items-center gap-2.5">
+              ${itemArtworkHTML(item, 'w-8 h-8')}
+              <span>${item.name}</span>
+            </span>
+          </td>
+          <td class="py-3 px-4 text-zinc-300 whitespace-nowrap">${item.category}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${gradeBadge(item.grade)}">${item.grade}</span>
+          </td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded border ${demandBadge(item.demand)}">${item.demand}</span>
+          </td>
+          <td class="py-3 px-4 text-right font-black tabular-nums whitespace-nowrap ${valueUnit === 'HS' ? 'text-purple-300' : 'text-amber-400'}">${formatSelectedValue(item.valueDF)}</td>
+          <td class="py-3 px-4 text-zinc-400 text-xs">${item.notes || '—'}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.doc-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const name = decodeURIComponent(row.dataset.item);
+          openCalc();
+          addToSide('get', name);
+        });
+      });
+    }
+
+    function populateCalcDropdowns() {
+      const sorted = [...items].sort((a, b) => b.valueDF - a.valueDF);
+      const opts = '<option value="">+ Add item...</option>' +
+        sorted.map(i => `<option value="${i.name.replace(/"/g, '&quot;')}">${i.name} (${formatSelectedValue(i.valueDF)})</option>`).join('');
+      document.getElementById('giveSelect').innerHTML = opts;
+      document.getElementById('getSelect').innerHTML = opts;
+    }
+
+    function addToSide(side, name) {
+      if (!name) return;
+      const found = items.find(i => i.name === name);
+      if (!found) return;
+      (side === 'give' ? tradeGive : tradeGet).push(found);
+      renderCalc();
+    }
+
+    function removeSide(side, idx) {
+      (side === 'give' ? tradeGive : tradeGet).splice(idx, 1);
+      renderCalc();
+    }
+
+    function renderCalc() {
+      const draw = (arr, elId, side) => {
+        const el = document.getElementById(elId);
+        if (!arr.length) {
+          el.innerHTML = '<div class="text-xs text-zinc-600 py-6 text-center">No items added</div>';
+          return;
+        }
+        el.innerHTML = arr.map((it, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-zinc-900 px-3 py-2 rounded-lg border border-zinc-800">
+            <span class="inline-flex items-center gap-2 text-zinc-100">
+              <span class="w-5 h-5 rounded bg-violet-500/20 text-violet-300 inline-flex items-center justify-center">
+                ${categoryLogoSVG(it.category)}
+              </span>
+              <span>${it.name} <span class="text-xs ${valueUnit === 'HS' ? 'text-purple-300' : 'text-amber-400'}">(${formatSelectedValue(it.valueDF)})</span></span>
+            </span>
+            <button data-side="${side}" data-idx="${idx}" class="rm-item text-zinc-500 hover:text-rose-400 font-bold px-1">&times;</button>
+          </div>
+        `).join('');
+
+        el.querySelectorAll('.rm-item').forEach(btn => {
+          btn.addEventListener('click', () => removeSide(btn.dataset.side, Number(btn.dataset.idx)));
+        });
+      };
+
+      draw(tradeGive, 'giveList', 'give');
+      draw(tradeGet, 'getList', 'get');
+
+      const giveSum = tradeGive.reduce((s, i) => s + i.valueDF, 0);
+      const getSum = tradeGet.reduce((s, i) => s + i.valueDF, 0);
+
+      document.getElementById('giveTotalDF').textContent = `${fmtDF(giveSum)} DF`;
+      document.getElementById('giveTotalHS').textContent = `${fmtHS(giveSum)} HS`;
+      document.getElementById('getTotalDF').textContent = `${fmtDF(getSum)} DF`;
+      document.getElementById('getTotalHS').textContent = `${fmtHS(getSum)} HS`;
+
+      const verdict = document.getElementById('verdictBox');
+      if (!giveSum && !getSum) {
+        verdict.className = 'mt-5 p-4 rounded-xl bg-zinc-900 border border-zinc-800 text-center text-sm text-zinc-400';
+        verdict.textContent = 'Add items on both sides to calculate Win / Fair / Loss.';
+        return;
+      }
+
+      const diffDF = getSum - giveSum;
+      const diffHS = diffDF / getRate();
+      const pct = giveSum > 0 ? (diffDF / giveSum) * 100 : 100;
+
+      let label = 'FAIR (F)';
+      let cls = 'bg-amber-500/15 border-amber-500/40 text-amber-300';
+      if (pct > 6) {
+        label = 'BIG WIN (W)';
+        cls = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+      } else if (pct < -6) {
+        label = 'LOSS (L)';
+        cls = 'bg-rose-500/15 border-rose-500/40 text-rose-300';
+      }
+
+      const diffLabel = valueUnit === 'HS'
+        ? `${diffHS >= 0 ? '+' : ''}${diffHS.toFixed(2)} HS (${diffDF >= 0 ? '+' : ''}${fmtDF(diffDF)} DF)`
+        : `${diffDF >= 0 ? '+' : ''}${fmtDF(diffDF)} DF (${diffHS >= 0 ? '+' : ''}${diffHS.toFixed(2)} HS)`;
+
+      verdict.className = `mt-5 p-4 rounded-xl border text-center ${cls}`;
+      verdict.innerHTML = `
+        <div class="text-base font-black">${label}</div>
+        <div class="text-xs mt-1">
+          Difference: <strong>${diffLabel}</strong>
+          (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%)
+        </div>
+      `;
+    }
+
+    function getFilteredItems() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const sort = document.getElementById('sortSelect').value;
+
+      const filtered = items.filter(item => {
+        const matchesCat = currentCategory === 'All' || item.category === currentCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          (item.demand || '').toLowerCase().includes(q) ||
+          (item.notes || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (sort === 'val-desc') filtered.sort((a, b) => b.valueDF - a.valueDF);
+      else if (sort === 'val-asc') filtered.sort((a, b) => a.valueDF - b.valueDF);
+      else if (sort === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      return filtered;
+    }
+
+    function renderAll() {
+      const rate = getRate();
+      document.getElementById('stat-hs-rate').textContent = `${fmtDF(rate)} DF`;
+      document.getElementById('stat-active-unit').textContent = valueUnit === 'HS' ? 'Hollow Sword' : 'Demon Finger';
+      document.getElementById('stat-active-unit').className = `text-2xl font-black mt-0.5 tabular-nums ${valueUnit === 'HS' ? 'text-purple-300' : 'text-amber-400'}`;
+      document.getElementById('docValHeader').textContent = valueUnit === 'HS' ? 'Value (Hollow Sword)' : 'Value (Demon Finger)';
+      document.getElementById('docValHeader').className = `py-3 px-4 font-bold text-right ${valueUnit === 'HS' ? 'text-purple-300' : 'text-amber-400'}`;
+
+      const dfBtn = document.getElementById('unitDfBtn');
+      const hsBtn = document.getElementById('unitHsBtn');
+      if (valueUnit === 'HS') {
+        hsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold bg-purple-500/20 text-purple-200 border border-purple-500/40 transition';
+        dfBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold text-zinc-400 hover:text-amber-200 border border-transparent transition';
+      } else {
+        dfBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+        hsBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold text-zinc-400 hover:text-purple-200 border border-transparent transition';
+      }
+
+      const filtered = getFilteredItems();
+      const totalCount = items.length;
+      const categoryItemsCount = currentCategory === 'All'
+        ? totalCount
+        : items.filter(i => i.category === currentCategory).length;
+      const pct = totalCount > 0 ? Math.round((categoryItemsCount / totalCount) * 100) : 0;
+
+      document.getElementById('totalItemsBadge').textContent = totalCount;
+      document.getElementById('activeCategoryLabel').textContent = currentCategory === 'All' ? 'All Categories' : currentCategory;
+      document.getElementById('categoryCountBadge').textContent = `${categoryItemsCount} item${categoryItemsCount === 1 ? '' : 's'}`;
+      document.getElementById('categoryProgressBar').style.width = `${pct}%`;
+      document.getElementById('itemCount').textContent = `Showing ${filtered.length} of ${categoryItemsCount} item${categoryItemsCount === 1 ? '' : 's'}`;
+
+      renderCards(filtered);
+      renderDocTable(filtered);
+      populateCalcDropdowns();
+      renderCalc();
+    }
+
+    function setView(mode) {
+      currentView = mode;
+      const cardsBtn = document.getElementById('viewCardsBtn');
+      const docBtn = document.getElementById('viewDocBtn');
+      const cardsSec = document.getElementById('cardsView');
+      const docSec = document.getElementById('docView');
+
+      if (mode === 'cards') {
+        cardsBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition';
+        docBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+        cardsSec.classList.remove('hidden');
+        docSec.classList.add('hidden');
+      } else {
+        docBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition';
+        cardsBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+        cardsSec.classList.add('hidden');
+        docSec.classList.remove('hidden');
+      }
+    }
+
+    function openCalc() { document.getElementById('calcModal').classList.remove('hidden'); }
+    function closeCalc() { document.getElementById('calcModal').classList.add('hidden'); }
+    function openAdmin() {
+      document.getElementById('ownerKeyInput').value = '';
+      syncOwnerUI();
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+    function closeAdmin() { document.getElementById('adminModal').classList.add('hidden'); }
+
+    async function unlockOwner() {
+      const key = document.getElementById('ownerKeyInput').value || '';
+      if (!key) return showToast('Enter your owner passkey.', 'error');
+      const hash = await sha256Hex(key);
+      const saved = localStorage.getItem(OWNER_HASH_STORAGE);
+      if (!saved) {
+        localStorage.setItem(OWNER_HASH_STORAGE, hash);
+        sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+        syncOwnerUI();
+        showToast('Owner passkey set & unlocked.');
+        return;
+      }
+      if (hash !== saved && hash !== DEFAULT_OWNER_HASH) {
+        return showToast('Incorrect owner passkey.', 'error');
+      }
+      sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+      items = loadItems();
+      syncOwnerUI();
+      renderAll();
+      showToast('Owner editor unlocked.');
+    }
+
+    async function changeOwnerKey() {
+      if (!isOwnerUnlocked()) return showToast('Unlock first to change passkey.', 'error');
+      const nextKey = document.getElementById('ownerKeyInput').value || '';
+      if (nextKey.length < 6) return showToast('Use at least 6 characters.', 'error');
+      const hash = await sha256Hex(nextKey);
+      localStorage.setItem(OWNER_HASH_STORAGE, hash);
+      document.getElementById('ownerKeyInput').value = '';
+      showToast('Owner passkey updated.');
+    }
+
+    function importAdminData() {
+      if (!isOwnerUnlocked()) return showToast('Owner lock active.', 'error');
+      const raw = document.getElementById('adminData').value.trim();
+      if (!raw) return showToast('Paste CSV or JSON first.', 'error');
+
+      try {
+        let parsed = [];
+        if (raw.startsWith('[')) {
+          const arr = JSON.parse(raw);
+          parsed = arr.map(r => ({
+            name: String(r.name || 'Unnamed Item').trim(),
+            category: sanitizeCategory(r.category),
+            valueDF: Math.max(0, Number(r.valueDF ?? r.value ?? 0) || 0),
+            grade: sanitizeGrade(r.grade, r.name),
+            demand: sanitizeDemand(r.demand),
+            range: r.range || '',
+            notes: r.notes || '',
+            imageUrl: String(r.imageUrl || '').trim()
+          }));
+        } else {
+          const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          parsed = lines.map(line => {
+            const cols = line.split(',').map(c => c.trim());
+            const name = cols[0] || 'Unnamed Item';
+            return {
+              name,
+              category: sanitizeCategory(cols[1]),
+              valueDF: Math.max(0, Number(cols[2]) || 0),
+              grade: sanitizeGrade(cols[3], name),
+              demand: sanitizeDemand(cols[4]),
+              range: cols[5] || '',
+              notes: cols[6] || '',
+              imageUrl: cols[7] || ''
+            };
+          });
+        }
+
+        if (!parsed.length) return showToast('No valid rows found.', 'error');
+        items = parsed;
+        localStorage.setItem('jji_value_hub_v4', JSON.stringify(items));
+        closeAdmin();
+        renderAll();
+        showToast(`Updated ${items.length} items!`);
+      } catch (err) {
+        showToast('Invalid JSON or CSV format.', 'error');
+      }
+    }
+
+    // Event bindings
+    document.getElementById('searchInput').addEventListener('input', renderAll);
+    document.getElementById('sortSelect').addEventListener('change', renderAll);
+    document.getElementById('hsRateInput').addEventListener('input', renderAll);
+    document.getElementById('unitDfBtn').addEventListener('click', () => { valueUnit = 'DF'; renderAll(); });
+    document.getElementById('unitHsBtn').addEventListener('click', () => { valueUnit = 'HS'; renderAll(); });
+    document.getElementById('viewCardsBtn').addEventListener('click', () => setView('cards'));
+    document.getElementById('viewDocBtn').addEventListener('click', () => setView('doc'));
+    document.getElementById('open-calc-btn').addEventListener('click', openCalc);
+    document.getElementById('closeCalcBtn').addEventListener('click', closeCalc);
+    document.getElementById('open-admin-btn').addEventListener('click', openAdmin);
+    document.getElementById('closeAdminBtn').addEventListener('click', closeAdmin);
+    document.getElementById('unlockOwnerBtn').addEventListener('click', unlockOwner);
+    document.getElementById('setOwnerKeyBtn').addEventListener('click', changeOwnerKey);
+    document.getElementById('lockOwnerBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(OWNER_SESSION_KEY);
+      items = DEFAULT_ITEMS.map(d => ({ ...d }));
+      syncOwnerUI();
+      renderAll();
+      showToast('Owner editor locked.');
+    });
+    document.getElementById('giveSelect').addEventListener('change', e => { addToSide('give', e.target.value); e.target.value = ''; });
+    document.getElementById('getSelect').addEventListener('change', e => { addToSide('get', e.target.value); e.target.value = ''; });
+    document.getElementById('importBtn').addEventListener('click', importAdminData);
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      if (!isOwnerUnlocked()) return showToast('Owner lock active.', 'error');
+      document.getElementById('adminData').value = JSON.stringify(items, null, 2);
+      showToast('Exported current JSON.');
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!isOwnerUnlocked()) return showToast('Owner lock active.', 'error');
+      items = DEFAULT_ITEMS.map(d => ({ ...d }));
+      localStorage.removeItem('jji_value_hub_v4');
+      document.getElementById('adminData').value = JSON.stringify(items, null, 2);
+      renderAll();
+      showToast('Reset to default items.');
+    });
+
+    document.getElementById('copyDocBtn').addEventListener('click', () => {
+      const rows = getFilteredItems();
+      const unitLabel = valueUnit === 'HS' ? 'Hollow Sword' : 'Demon Finger';
+      const header = ['Item', 'Category', 'Grade', 'Demand', `Value (${unitLabel})`, 'Notes'].join('\t');
+      const body = rows.map(i => [i.name, i.category, i.grade, i.demand, formatSelectedValue(i.valueDF), i.notes].join('\t'));
+      const text = [header, ...body].join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Copied table for Google Docs / Sheets!');
+    });
+
+    // Init
+    syncOwnerUI();
+    renderCategoryBar();
+    renderAll();
+  </script>
+</body>
+</html>
